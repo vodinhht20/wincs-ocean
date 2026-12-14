@@ -3,7 +3,7 @@
    ========================================================================== */
 
 /* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Forum&family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Serif+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Sansita:ital,wght@0,400;0,700;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Forum&family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Serif+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Sansita:ital,wght@0,400;0,700;0,800;1,400&family=Asap+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 @font-face {
     font-family: 'font_OpenSauceSans';
@@ -4182,4 +4182,23 @@ main {
     border-color: var(--primary);
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(30, 124, 172, 0.25);
+}
+
+/* Vietnamese: Sansita has no Vietnamese glyphs (e.g. "Ự" renders with a misplaced dot),
+   so swap to Asap Condensed, a similar condensed sans with full Vietnamese support.
+   :where() keeps specificity equal to the original rules so other fonts are not overridden. */
+:where(html[lang="vi"]) :is(h1, h2, h3, h4, h5, h6),
+:where(html[lang="vi"]) .company-title,
+:where(html[lang="vi"]) .spec-intro-title,
+:where(html[lang="vi"]) .spec-feature-title,
+:where(html[lang="vi"]) .home-card-title,
+:where(html[lang="vi"]) .spotlight-title,
+:where(html[lang="vi"]) .article-card-title,
+:where(html[lang="vi"]) .article-main-title,
+:where(html[lang="vi"]) .article-body-content h2,
+:where(html[lang="vi"]) .article-body-content h3,
+:where(html[lang="vi"]) .article-consult-cta-box h3,
+:where(html[lang="vi"]) .related-heading,
+:where(html[lang="vi"]) .related-title {
+    font-family: 'Asap Condensed', 'Sansita', sans-serif;
 }
